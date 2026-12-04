@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاملات خيبر | مختبر الطلبات التجريبي</title>
+<style>
+:root{color-scheme:dark;--bg:#080c0a;--panel:#111914;--line:#354536;--gold:#e4c27c;--muted:#aeb8ad;--green:#204d35;--red:#7c3434}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2b20,#080c0a 60%);color:#f5f2e8;font:15px/1.7 Tahoma,Arial,sans-serif}
+main{width:min(1120px,calc(100% - 28px));margin:28px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.brand{color:var(--gold);font-size:25px;font-weight:bold}.tag{border:1px solid #9a773c;color:var(--gold);padding:4px 11px;border-radius:20px;font-size:12px}
+.notice{margin:18px 0;padding:13px 15px;border:1px solid #876b39;background:#251f13;border-radius:12px;color:#f4dfae}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.panel{background:#111914;border:1px solid var(--line);border-radius:15px;padding:16px}.stat small{color:var(--muted)}.stat b{display:block;color:var(--gold);font-size:25px}
+.layout{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}.panel h2{margin:0 0 12px;color:var(--gold);font-size:19px}
+label{display:block;color:#d4d9ce;font-size:13px;margin:10px 0 5px}input,select,button{font:inherit}input,select{width:100%;padding:11px;border:1px solid #435344;border-radius:9px;background:#090e0b;color:#fff}
+button{border:1px solid #b18b4d;background:linear-gradient(130deg,#f0d99e,#b58a43);color:#17140c;font-weight:bold;padding:10px 14px;border-radius:9px;cursor:pointer}button.secondary{background:#17221a;color:#e6d3a7;border-color:#53684e}button.danger{background:#341b1b;color:#f0b5b5;border-color:#774343}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.muted{color:var(--muted);font-size:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #2c382e;font-size:13px}th{color:var(--gold);font-weight:bold}.state{display:inline-block;padding:3px 8px;border-radius:20px;background:#28392b;color:#cce6c8;font-size:11px}.empty{text-align:center;padding:25px;color:var(--muted)}
+footer{color:#879187;font-size:11px;text-align:center;margin:24px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}main{width:calc(100% - 20px);margin:15px auto}.stat{padding:12px}}
+</style></head>
+<body><main>
+<header class="top"><div><div class="brand">مُعاملات خَيبر</div><div class="muted">لوحة اختبار الطلبات ومتابعة المورّدين</div></div><span class="tag">بيئة تجريبية فقط · لا توجد مدفوعات حقيقية</span></header>
+<div class="notice"><b>تنبيه:</b> هذه نسخة اختبار تعمل داخل هذا المتصفح فقط. لا ترسل أموالاً ولا تتصل بـ Pooori أو Zeus، ولا تثبت وصول UC أو الجواهر. حالة «تم التحقق» هنا إدخال تجريبي من المشرف.</div>
+<section class="grid">
+<div class="stat"><small>إجمالي الطلبات</small><b id="total">0</b></div><div class="stat"><small>بانتظار الدفع (تجريبي)</small><b id="pending">0</b></div><div class="stat"><small>بانتظار التوريد</small><b id="fulfill">0</b></div><div class="stat"><small>مكتملة تجريبياً</small><b id="done">0</b></div>
+</section>
+<div class="layout">
+<section class="panel"><h2>إنشاء طلب تجريبي</h2>
+<form id="orderForm">
+<label>اسم المنتج</label><input id="product" required placeholder="مثال: PUBG UC 60">
+<label>المورّد</label><select id="supplier"><option>Pooori</option><option>Zeus Shop</option><option>مورّد آخر</option></select>
+<label>معرّف اللاعب / بيانات التسليم</label><input id="player" required placeholder="بيانات اختبار فقط">
+<label>السعر (تومان)</label><input id="price" type="number" min="0" required placeholder="0">
+<label>رقم طلب المورّد (يُضاف بعد التوريد)</label><input id="supplierRef" placeholder="اختياري">
+<div class="actions"><button type="submit">إنشاء طلب اختبار</button><button type="button" class="secondary" id="sample">إضافة مثال</button></div>
+</form><p class="muted">البيانات تحفظ محلياً في المتصفح باستخدام LocalStorage، ولا تُرسل إلى أي خادم.</p></section>
+<section class="panel"><h2>سجل الطلبات</h2><div class="tablewrap"><table><thead><tr><th>رقم الطلب</th><th>المنتج / المورّد</th><th>السعر</th><th>الحالة</th><th>إجراءات الاختبار</th></tr></thead><tbody id="orders"></tbody></table></div><div id="empty" class="empty">لا توجد طلبات بعد.</div><div class="actions"><button class="secondary" id="export">تصدير CSV</button><button class="danger" id="clear">مسح بيانات الاختبار</button></div></section>
+</div>
+<footer>معاملات خيبر · لوحة نموذجية غير إنتاجية · لا تستخدمها لإدارة مدفوعات أو بيانات عملاء حقيقية.</footer>
+</main>
+<script>
+const KEY='khaybar_demo_orders_v1';let orders=[];try{orders=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const $=id=>document.getElementById(id);const states=['بانتظار الدفع (اختبار)','بانتظار التوريد','قيد التحقق','مكتمل تجريبياً','تعذّر التنفيذ'];
+function save(){localStorage.setItem(KEY,JSON.stringify(orders));render()}
+function render(){
+$('total').textContent=orders.length;$('pending').textContent=orders.filter(x=>x.status===0).length;$('fulfill').textContent=orders.filter(x=>x.status===1||x.status===2).length;$('done').textContent=orders.filter(x=>x.status===3).length;
+$('empty').style.display=orders.length?'none':'block';
+$('orders').innerHTML=orders.map((o,i)=>'<tr><td>'+o.id+'</td><td>'+esc(o.product)+'<div class="muted">'+esc(o.supplier)+' · '+esc(o.player)+'</div></td><td>'+Number(o.price).toLocaleString('fa-IR')+' تومان</td><td><span class="state">'+states[o.status]+'</span></td><td><div class="actions">'+(o.status<3?'<button class="secondary" onclick="advance('+i+')">تغيير الحالة</button>':'')+'<button class="danger" onclick="removeOrder('+i+')">حذف</button></div></td></tr>').join('');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('orderForm').addEventListener('submit',e=>{e.preventDefault();orders.unshift({id:'KH-'+Date.now().toString().slice(-8),product:$('product').value.trim(),supplier:$('supplier').value,player:$('player').value.trim(),price:Number($('price').value),supplierRef:$('supplierRef').value.trim(),status:0,created:new Date().toISOString()});e.target.reset();save()});
+$('sample').onclick=()=>{orders.unshift({id:'KH-DEMO-'+Math.floor(Math.random()*9000+1000),product:'PUBG UC — مثال تجريبي',supplier:'Pooori',player:'PLAYER-DEMO-000',price:286000,status:1,created:new Date().toISOString()});save()};
+window.advance=i=>{orders[i].status=Math.min(orders[i].status+1,4);save()};window.removeOrder=i=>{orders.splice(i,1);save()};
+$('clear').onclick=()=>{if(confirm('مسح جميع طلبات الاختبار من هذا المتصفح؟')){orders=[];save()}};
+$('export').onclick=()=>{const rows=[['Order','Product','Supplier','Player','Price Toman','Status'],...orders.map(o=>[o.id,o.product,o.supplier,o.player,o.price,states[o.status]])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='khaybar-demo-orders.csv';a.click();URL.revokeObjectURL(a.href)};
+render();
+</script></body></html>
