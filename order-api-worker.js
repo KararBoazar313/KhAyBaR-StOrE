@@ -52,6 +52,19 @@ export default {
       return json({ id, paymentStatus: 'TEST_ONLY', fulfillmentStatus: 'NOT_STARTED', message: 'Test order created. No payment was collected.' }, 201, allowed);
     }
 
+    // Protected admin order list. This endpoint remains TEST_ONLY.
+    if (url.pathname === '/admin/orders' && request.method === 'GET') {
+      const token = request.headers.get('Authorization') || '';
+      if (!env.ADMIN_TOKEN || token !== 'Bearer ' + env.ADMIN_TOKEN) {
+        return json({ error: 'Unauthorized' }, 401, allowed);
+      }
+      const limit = Math.min(100, Math.max(1, Number(url.searchParams.get('limit')) || 50));
+      const rows = await env.DB.prepare(
+        'SELECT id, sku, product, buyer, player_id, display_amount, currency, payment_status, fulfillment_status, created_at, updated_at FROM orders ORDER BY created_at DESC LIMIT ?'
+      ).bind(limit).all();
+      return json({ mode: 'TEST_ONLY', orders: rows.results || [] }, 200, allowed);
+    }
+
     const orderMatch = url.pathname.match(/^\/orders\/([A-Z0-9-]{8,40})$/);
     if (orderMatch && request.method === 'GET') {
       const row = await env.DB.prepare(
