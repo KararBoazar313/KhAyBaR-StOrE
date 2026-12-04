@@ -1,6 +1,7 @@
--- معاملات خيبر — Cloudflare D1 schema (TEST MODE)
+-- معاملات خيبر — Cloudflare D1 schema (TEST MODE ONLY)
 CREATE TABLE IF NOT EXISTS orders (
   id TEXT PRIMARY KEY,
+  tracking_hash TEXT NOT NULL,
   sku TEXT NOT NULL,
   product TEXT NOT NULL,
   buyer TEXT NOT NULL,
